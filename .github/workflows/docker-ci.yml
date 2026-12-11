@@ -1,4 +1,5 @@
-name: Docker CI
+
+name: Docker CI and Push
 
 on:
   push:
@@ -8,13 +9,28 @@ on:
       - 'docker/**'
       - '.github/workflows/docker-ci.yml'
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
-  docker-build:
+  docker-build-push:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build Docker Image
-        run: docker build -t devops-web:test ./docker
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./docker
+          push: true
+          tags: ghcr.io/ajithkumardm/aws-devops-automation:latest
