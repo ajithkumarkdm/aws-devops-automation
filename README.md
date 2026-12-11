@@ -255,6 +255,26 @@ kubectl get pods -n monitoring
 - Prometheus metrics monitoring.
 - Grafana dashboards and alert configuration.
 
+## Project Screenshots
+
+### AWS Infrastructure
+![AWS VPC](screenshots/aws-vpc.png)
+
+### GitHub Actions CI/CD
+![GitHub Actions](screenshots/github-actions.png)
+
+### Docker Compose
+![Docker Compose](screenshots/docker-compose.png)
+
+### Kubernetes Deployment
+![Kubernetes](screenshots/kubernetes-pods.png)
+
+### Grafana Dashboard
+![Grafana Dashboard](screenshots/grafana-dashboard.png)
+
+### Grafana Alerts
+![Grafana Alerts](screenshots/grafana-alerts.png)
+
 ## Security and Cost Considerations
 
 - SSH access should be restricted to trusted IP addresses.
