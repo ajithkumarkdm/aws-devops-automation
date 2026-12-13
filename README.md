@@ -257,6 +257,10 @@ kubectl get pods -n monitoring
 
 ## Project Screenshots
 
+## Project Architecture
+
+![AWS DevOps Architecture](screenshots/architecture.png)
+
 ### AWS Infrastructure
 ![AWS VPC](screenshots/aws-vpc.png)
 
